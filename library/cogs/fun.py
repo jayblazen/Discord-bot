@@ -45,6 +45,11 @@ class Fun(Cog):
     async def say_hello(self, ctx):
         discord.Color.red()
         await ctx.send(f"{choice(('Hello', 'Hi', 'Hey', 'Hiya'))} {ctx.author.mention}!")
+        
+    @command(name="bye", aliases=["bye, goodbye"])
+    async def say_hello(self, ctx):
+        discord.Color.red()
+        await ctx.send(f"{choice(('Bye', 'Cya later', 'Adios', 'Later'))} {ctx.author.mention}!")
 
     @command(name="flip", aliases=["coin"])
     async def flip_coin(self, ctx):
