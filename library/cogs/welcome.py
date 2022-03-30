@@ -12,11 +12,19 @@ class Welcome(Cog):
 	async def on_ready(self):
 		if not self.bot.ready:
 			self.bot.cogs_ready.ready_up("welcome")
-
+			
+	@command(name="setwelcome", aliases=["setleave"])
+    async def say_hello(self, ctx, member, role):
+        discord.Color.red()
+	if member.role = 935019124063625216:
+		welcomechannel = ctx.channel.id 
+		await.ctx.channel(" set channel")
+		
+        
 	@Cog.listener()
 	async def on_member_join(self, member):
 		print("leave")
-		await self.bot.get_channel(934453030739394652).send(f"Welcome to **{member.guild.name}** {member.mention}! now leave")
+		await self.bot.get_channel(welcomechannel).send(f"Welcome to **{member.guild.name}** {member.mention}! now leave")
 		try:
 			await member.send(f"Welcome to **{member.guild.name}**! now leave")
 
@@ -28,7 +36,7 @@ class Welcome(Cog):
 	@Cog.listener()
 	async def on_member_remove(self, member):
 		print("join")
-		await self.bot.get_channel(934453030739394652).send(f"{member.display_name} has left {member.guild.name}.")
+		await self.bot.get_channel(welcomechannel).send(f"{member.display_name} has left {member.guild.name}.")
 
 
 def setup(bot):
